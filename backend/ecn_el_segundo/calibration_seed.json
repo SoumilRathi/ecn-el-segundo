@@ -1,0 +1,402 @@
+[
+  {
+    "camera_id": "d7-1008",
+    "name": "I-10 \u00b7 Griffith/San Pedro",
+    "bearing_deg": 128.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking southeast along I-10 from the divider between the westbound collector-distributor ramp on the left and the westbound mainlines on the right, with the back of the overhead sign gantry visible and eastbound lanes on the far right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:27:07.582263+00:00"
+  },
+  {
+    "camera_id": "d7-101",
+    "name": "I-10 \u00b7 Mcclure West",
+    "bearing_deg": 315.0,
+    "fov_deg": 45.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking northwest along the roadway toward PCH, matching the parking lot with palm trees on the left and the concrete barrier with retaining wall on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:49.786949+00:00"
+  },
+  {
+    "camera_id": "d7-1013",
+    "name": "I-110 \u00b7 Imperial Hwy",
+    "bearing_deg": 335.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north-northwest from the east side of I-110, matching the northbound lanes angled toward the upper-right, the elevated flyover ramp on the right edge, and the parallel tall-columned viaduct on the left.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:25:05.484286+00:00"
+  },
+  {
+    "camera_id": "d7-1014",
+    "name": "I-110 \u00b7 South of El Segundo Blvd",
+    "bearing_deg": 340.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north-northwest across I-110, with the highway vanishing toward the top-right (0 deg N), the tall soundwall on the west side visible on the left, and the CMS sign and green embankment on the east side visible on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:41.810011+00:00"
+  },
+  {
+    "camera_id": "d7-1023",
+    "name": "I-405 \u00b7 Main St",
+    "bearing_deg": 320.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking northwest along I-405 with the metered on-ramp and median island in the bottom-left foreground, the main freeway lanes receding toward the upper-left, and the large green grassy field with a parallel dirt track on the upper-right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:55.299212+00:00"
+  },
+  {
+    "camera_id": "d7-1026",
+    "name": "I-10 \u00b7 Route 110 CHP Tower",
+    "bearing_deg": 15.0,
+    "fov_deg": 60.0,
+    "confidence": "high",
+    "landmarks_matched": "The camera looks north-northeast along I-110 toward the I-10 overpass bridge, with the curved ramp on the right and the teal-roofed LA Convention Center in the upper-right background.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:27:05.320703+00:00"
+  },
+  {
+    "camera_id": "d7-1028",
+    "name": "I-10 \u00b7 East of Cloverfield Blvd",
+    "bearing_deg": 68.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Camera is on the south side of I-10 looking east-northeast (~68 deg) with eastbound lanes and a merge lane on the right, the median and westbound lanes to the left, and an overpass in the distance.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:49.593275+00:00"
+  },
+  {
+    "camera_id": "d7-1048",
+    "name": "I-110 \u00b7 South of Exposition Blvd",
+    "bearing_deg": 195.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking south-southwest along I-110 with the elevated freeway on the left, the two-lane on-ramp/frontage road on the right, and the reddish-brown building on the far right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:56.500098+00:00"
+  },
+  {
+    "camera_id": "d7-1070",
+    "name": "I-110 \u00b7 Sepulveda Blvd",
+    "bearing_deg": 350.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north-northwest from the pole, the white Target building is visible on the far left (315-330 degrees) while the I-110 freeway lanes angle away toward the top-right (0-15 degrees).",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:27:11.792421+00:00"
+  },
+  {
+    "camera_id": "d7-1073",
+    "name": "I-110 \u00b7 223rd St On-Ramp",
+    "bearing_deg": 175.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking south from 223rd St, the southbound I-110 freeway is on the left, the 223rd St on-ramp is on the right, and the large tree sits between them just south of the overpass.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:45.092665+00:00"
+  },
+  {
+    "camera_id": "d7-1075",
+    "name": "I-110 \u00b7 Carson St On-Ramp",
+    "bearing_deg": 32.0,
+    "fov_deg": 45.0,
+    "confidence": "high",
+    "landmarks_matched": "The camera looks northeast across the I-110 lanes toward the Carson St overpass in the upper-left and the east-side retaining wall and grassy slope in the upper-right, aligning with the 30-degree spoke from the red dot.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:54.197205+00:00"
+  },
+  {
+    "camera_id": "d7-1078",
+    "name": "I-110 \u00b7 Torrance Blvd On-Ramp",
+    "bearing_deg": 145.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking southeast from the camera pole on the west side of the Torrance Blvd on-ramp, the ramp and retaining wall run from bottom-left toward the upper-right where the ramp merges into southbound I-110 around 175 degrees, while the main I-110 lanes and east-side trees/buildings appear beyond the wall to the left.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:53.597847+00:00"
+  },
+  {
+    "camera_id": "d7-1143",
+    "name": "I-105 \u00b7 Douglas St",
+    "bearing_deg": 93.0,
+    "fov_deg": 45.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking east along I-105 from the north side of the westbound deck, matching the oncoming westbound traffic on the left, the separated eastbound deck on the right, and the white building with palm trees on the south side.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:41.359239+00:00"
+  },
+  {
+    "camera_id": "d7-1145",
+    "name": "I-110 \u00b7 South of I-405",
+    "bearing_deg": 15.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "The camera sits on the west side of I-110 looking north-northeast, with the adjacent white industrial buildings on the left, southbound traffic approaching the camera, and the tree-lined parallel street and grassy strip on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:36.448228+00:00"
+  },
+  {
+    "camera_id": "d7-1177",
+    "name": "I-405 \u00b7 NB 405 / EB 105 Connector",
+    "bearing_deg": 0.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north along the diverging connector ramps with the main I-405 freeway visible to the left and trees/embankment on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:55.359950+00:00"
+  },
+  {
+    "camera_id": "d7-1181",
+    "name": "I-105 \u00b7 WB 105 / SB 405 Connector",
+    "bearing_deg": 75.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking ENE (~75 deg) along the gore point between the two connector roadways, matching the tan apartment buildings on the left (north) and the elevated I-105 freeway structure on the right (south).",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:21.911099+00:00"
+  },
+  {
+    "camera_id": "d7-1184",
+    "name": "I-105 \u00b7 Imperial Hwy On-Ramp",
+    "bearing_deg": 340.0,
+    "fov_deg": 60.0,
+    "confidence": "high",
+    "landmarks_matched": "The camera looks north-northwest along the curved on-ramp with the fenced parking lot on the left and I-105 visible in the upper-right background.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:54.333836+00:00"
+  },
+  {
+    "camera_id": "d7-1186",
+    "name": "I-405 \u00b7 South of Imperial Hwy",
+    "bearing_deg": 5.0,
+    "fov_deg": 45.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north along the northbound roadway toward the wide east-west I-105 overpass casting a shadow in the distance, with palm trees on the left and a grass slope with a concrete wall on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:43.271342+00:00"
+  },
+  {
+    "camera_id": "d7-1189",
+    "name": "I-405 \u00b7 South of Century Blvd",
+    "bearing_deg": 220.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Camera is on the east side of I-405 looking southwest across the northbound and southbound lanes, with the highway receding toward the top-left (south) and industrial buildings on the west side visible in the upper right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:46.206746+00:00"
+  },
+  {
+    "camera_id": "d7-1190",
+    "name": "I-405 \u00b7 South of Century Blvd On-Ramp",
+    "bearing_deg": 165.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking SSE from the gore area, the main I-405 southbound lanes are on the left, the on-ramp and retaining wall are on the right, and the overhead sign gantry is visible in the distance at ~150 degrees.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:21.972944+00:00"
+  },
+  {
+    "camera_id": "d7-1193",
+    "name": "I-405 \u00b7 North of Century Blvd On-Ramp",
+    "bearing_deg": 85.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "The camera looks nearly perpendicular across the I-405 main lanes toward the east-side ramp and residential neighborhood with trees and houses, matching the 85-degree East bearing from the west-side pole.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:51.842821+00:00"
+  },
+  {
+    "camera_id": "d7-1195",
+    "name": "I-405 \u00b7 Manchester Blvd On-Ramp",
+    "bearing_deg": 7.0,
+    "fov_deg": 48.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north (7 deg) from the red dot along the N405 Manchester Blvd off-ramp toward the Manchester Blvd intersection, with the loop ramp on the left and the large multi-story building visible on the upper right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:07.162590+00:00"
+  },
+  {
+    "camera_id": "d7-1196",
+    "name": "I-405 \u00b7 North of Manchester Blvd",
+    "bearing_deg": 95.0,
+    "fov_deg": 55.0,
+    "confidence": "medium",
+    "landmarks_matched": "Looking east-southeast across the I-405 mainlines from the west-side median, matching the foreground ramp, narrow green median, dark-asphalt HOV/adjacent lane, and the main concrete freeway lanes converging slightly toward the right (SSE).",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:07.160451+00:00"
+  },
+  {
+    "camera_id": "d7-1235",
+    "name": "I-10 \u00b7 Maple Ave",
+    "bearing_deg": 90.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking east from the south edge of I-10, matching the eastbound traffic moving away on the near side, the overhead sign gantry just ahead, and the mountains/buildings to the northeast on the left.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:27:05.667052+00:00"
+  },
+  {
+    "camera_id": "d7-1247",
+    "name": "SR-107 \u00b7 182nd St",
+    "bearing_deg": 335.0,
+    "fov_deg": 60.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking from the southeast corner across the intersection toward the northwest parking lot and north along the divided median of SR-107.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:54.584646+00:00"
+  },
+  {
+    "camera_id": "d7-220",
+    "name": "PCH & Crenshaw Blvd",
+    "bearing_deg": 230.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking southwest down Crenshaw Blvd with the large commercial fitness building on the left (southeast side) and residential houses on the right (northwest side).",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:57.285035+00:00"
+  },
+  {
+    "camera_id": "d7-222",
+    "name": "SR-107 \u00b7 Carson Blvd",
+    "bearing_deg": 72.0,
+    "fov_deg": 80.0,
+    "confidence": "high",
+    "landmarks_matched": "Camera sits at the southwest corner looking east-northeast across the intersection, with the Chase bank building on the northeast corner (upper left), the east crosswalk ahead, and the white commercial building on the southeast corner (upper right).",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:41.062900+00:00"
+  },
+  {
+    "camera_id": "d7-223",
+    "name": "SR-107 \u00b7 Torrance Blvd",
+    "bearing_deg": 95.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking East-Southeast from the northwest corner across the intersection along Torrance Blvd, matching the landscaped median, the buildings on the northeast corner to the left, and the grassy landscaped southeast corner to the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:05.423824+00:00"
+  },
+  {
+    "camera_id": "d7-301",
+    "name": "I-105 \u00b7 Sepulveda",
+    "bearing_deg": 270.0,
+    "fov_deg": 40.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking west (270 degrees) directly down the gap between the two elevated I-105 decks, with eastbound traffic approaching on the left deck, westbound traffic receding on the right deck, and the sun-lit south-facing barrier of the right deck.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:57.435019+00:00"
+  },
+  {
+    "camera_id": "d7-305",
+    "name": "I-105 \u00b7 118th St",
+    "bearing_deg": 132.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking southeast along I-105 with the Metro rail median on the left, the grassy slope and residential street on the right, and no pedestrian overpass visible.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:55.358789+00:00"
+  },
+  {
+    "camera_id": "d7-307",
+    "name": "I-105 \u00b7 Crenshaw Blvd On-Ramp",
+    "bearing_deg": 258.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking west-southwest along I-105W from the north side of the freeway, with the Crenshaw Blvd on-ramp merge on the right and the red-canopied Metro station in the median on the left.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:38.896614+00:00"
+  },
+  {
+    "camera_id": "d7-309",
+    "name": "I-105 \u00b7 Vermont Ave On-Ramp",
+    "bearing_deg": 260.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking west along I-105 from the north side of the freeway, with the WB lanes in the center, the embankment and on-ramp on the right, and the Metro rail median and EB lanes on the left.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:40.562994+00:00"
+  },
+  {
+    "camera_id": "d7-312",
+    "name": "I-105 \u00b7 Wilmington Ave",
+    "bearing_deg": 93.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking east along I-105 with the green-roofed Metro station in the median on the left and the merging on-ramp from Wilmington Ave on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:58.440092+00:00"
+  },
+  {
+    "camera_id": "d7-336",
+    "name": "I-405 \u00b7 Carson St",
+    "bearing_deg": 340.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Camera is on the southwest side of I-405 looking NNW; the highway vanishing point is toward the top-left (~325 deg) with the shoulder on the left and the median, opposite lanes, and parallel frontage road visible to the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:25:03.573053+00:00"
+  },
+  {
+    "camera_id": "d7-337",
+    "name": "I-405 \u00b7 213th Street",
+    "bearing_deg": 318.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking northwest along I-405 from the northeast shoulder, matching the northbound on-ramp gore point on the right and the open graded field on the far left.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:44.341054+00:00"
+  },
+  {
+    "camera_id": "d7-339",
+    "name": "I-405 \u00b7 North of Avalon Blvd",
+    "bearing_deg": 150.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Camera is on the northeast side of I-405 looking southeast, with the grassy embankment on the left, oncoming northbound traffic in the near lanes, and southbound traffic moving away across the center median on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:23:44.188616+00:00"
+  },
+  {
+    "camera_id": "d7-359",
+    "name": "I-405 \u00b7 La Tijera",
+    "bearing_deg": 302.0,
+    "fov_deg": 50.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking northwest along I-405 with the elevated ramp on the right edge of the frame, the retaining wall on the far left side of the highway, and the camera positioned on the northeast side of the roadway.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:15.070262+00:00"
+  },
+  {
+    "camera_id": "d7-969",
+    "name": "I-110 \u00b7 So Slauson Ave",
+    "bearing_deg": 15.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Camera is on the west side of I-110 looking north-northeast toward the Slauson transit station pedestrian bridge on the right and the Downtown Los Angeles skyline in the distance.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:45.559927+00:00"
+  },
+  {
+    "camera_id": "d7-970",
+    "name": "I-110 \u00b7 Martin Luther King Blvd",
+    "bearing_deg": 5.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north toward Downtown LA skyline along I-110, with the parallel frontage road on the left, southbound traffic approaching the camera, and the overhead sign gantry over the northbound lanes on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:26:56.085960+00:00"
+  },
+  {
+    "camera_id": "d7-998",
+    "name": "I-110 \u00b7 North Of Century Blvd",
+    "bearing_deg": 5.0,
+    "fov_deg": 55.0,
+    "confidence": "high",
+    "landmarks_matched": "Looking north-northeast along I-110, the main freeway lanes appear on the left, the dirt median is near the center, and the darker asphalt on-ramp with adjacent residential buildings is on the right.",
+    "model": "gemini-4-hydrogen",
+    "calibrated_at": "2026-12-06T18:24:55.487592+00:00"
+  }
+]
