@@ -9,6 +9,7 @@ real `SENSOR` and `ALERT` entities onto Picogrid's ECN, and registers a typed
 from __future__ import annotations
 
 import asyncio
+import base64
 import re
 import shutil
 import time
@@ -42,6 +43,7 @@ from ..contracts import (
     EL_SEGUNDO_LON,
     INCIDENTS_INTEGRATION,
     INSPECT_CAMERA_COMMAND,
+    MAX_TASK_IMAGE_BYTES,
     InspectCameraRequest,
     InspectCameraResult,
     canonical_uuid,
@@ -554,6 +556,15 @@ class CaltransECNFeed:
     async def _discover_and_publish_cameras(self) -> None:
         assert self._http is not None and self._cctv_client is not None
         candidates = await self._load_candidate_cameras()
+        # With saved calibrations and auto-calibration off, show only calibrated cameras, so
+        # a stream that is down at boot leaves a gap instead of a camera with no bearing.
+        calibrator = self._calibrator
+        if (
+            calibrator is not None
+            and not self._auto_calibrate
+            and calibrator.stats()["total"] > 0
+        ):
+            candidates = [c for c in candidates if calibrator.get(c.camera_id, name=c.name)]
         if not candidates:
             return
 
@@ -561,8 +572,6 @@ class CaltransECNFeed:
 
         # Phase 1 (fast boot): probe closest 36 candidates concurrently (always >= 12 live cams)
         core_pool = candidates[:36]
-        core_ids = {c.camera_id for c in core_pool}
-        self._deferred_candidates = [c for c in candidates if c.camera_id not in core_ids][:120]
 
         sem = asyncio.Semaphore(12)
         await asyncio.gather(*(self._probe_hls(c, sem) for c in core_pool))
@@ -582,6 +591,11 @@ class CaltransECNFeed:
 
         if not selected:
             selected = core_pool[: min(6, len(core_pool))]
+
+        # Everything not shown at boot, including core cameras past the boot cap, gets a
+        # second chance in the background expansion.
+        selected_ids = {c.camera_id for c in selected}
+        self._deferred_candidates = [c for c in candidates if c.camera_id not in selected_ids][:120]
 
         for cam in selected:
             await self._register_and_publish_camera(cam)
@@ -706,6 +720,12 @@ class CaltransECNFeed:
             )
             await self._cctv_client.entities.publish(det)
 
+        if not raw:
+            message = f"Unable to pull live frame from {cam.name}."
+        elif len(raw) > MAX_TASK_IMAGE_BYTES:
+            message = f"Frame from {cam.name} is too large to return ({len(raw) // 1024} KB)."
+        else:
+            message = f"Captured live frame from {cam.name} ({len(raw) // 1024} KB)."
         return InspectCameraResult(
             camera_id=cam.camera_id,
             camera_name=cam.name,
@@ -713,10 +733,11 @@ class CaltransECNFeed:
             captured_at=ts,
             image_bytes=len(raw) if raw else 0,
             hls_live=cam.hls_live,
-            message=(
-                f"Captured live frame from {cam.name} ({len(raw) // 1024} KB)."
-                if raw
-                else f"Unable to pull live frame from {cam.name}."
+            message=message,
+            image_jpeg_b64=(
+                base64.b64encode(raw).decode("ascii")
+                if raw and len(raw) <= MAX_TASK_IMAGE_BYTES
+                else ""
             ),
         )
 

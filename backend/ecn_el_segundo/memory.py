@@ -278,31 +278,38 @@ class LiveWorldMemory:
             rows = self._conn.execute(
                 "SELECT * FROM sensors ORDER BY hls_live DESC, distance_km ASC"
             ).fetchall()
-        return [
-            {
-                "entity_id": r["entity_id"],
-                "camera_id": r["camera_id"],
-                "name": r["name"],
-                "short_name": r["short_name"],
-                "route": r["route"],
-                "direction": r["direction"],
-                "bearing_deg": r["bearing_deg"],
-                "fov_deg": r["fov_deg"],
-                "calibrated": bool(r["calibrated"]),
-                "calibration_confidence": r["calibration_confidence"],
-                "calibration_notes": r["calibration_notes"],
-                "distance_km": r["distance_km"],
-                "lat": r["lat"],
-                "lon": r["lon"],
-                "hls_url": to_proxy_hls_url(r["hls_url"]),
-                "hls_live": bool(r["hls_live"]),
-                "resolution": r["resolution"],
-                "snapshot_url": f"/api/camera/{r['camera_id']}/snapshot",
-                "is_surface_street": bool(r["is_surface_street"]),
-                "online": r["status"] == str(EntityStatus.ACTIVE),
-            }
-            for r in rows
-        ]
+        return [self._camera_row(r) for r in rows]
+
+    def get_camera(self, camera_id: str) -> dict[str, Any] | None:
+        row = self._conn.execute(
+            "SELECT * FROM sensors WHERE camera_id = ?", (camera_id,)
+        ).fetchone()
+        return self._camera_row(row) if row else None
+
+    @staticmethod
+    def _camera_row(r: sqlite3.Row) -> dict[str, Any]:
+        return {
+            "entity_id": r["entity_id"],
+            "camera_id": r["camera_id"],
+            "name": r["name"],
+            "short_name": r["short_name"],
+            "route": r["route"],
+            "direction": r["direction"],
+            "bearing_deg": r["bearing_deg"],
+            "fov_deg": r["fov_deg"],
+            "calibrated": bool(r["calibrated"]),
+            "calibration_confidence": r["calibration_confidence"],
+            "calibration_notes": r["calibration_notes"],
+            "distance_km": r["distance_km"],
+            "lat": r["lat"],
+            "lon": r["lon"],
+            "hls_url": to_proxy_hls_url(r["hls_url"]),
+            "hls_live": bool(r["hls_live"]),
+            "resolution": r["resolution"],
+            "snapshot_url": f"/api/camera/{r['camera_id']}/snapshot",
+            "is_surface_street": bool(r["is_surface_street"]),
+            "online": r["status"] == str(EntityStatus.ACTIVE),
+        }
 
     def get_live_aircraft(self, max_age_s: float = 45.0) -> list[dict[str, Any]]:
         cutoff = (datetime.now(UTC) - timedelta(seconds=max_age_s)).isoformat()

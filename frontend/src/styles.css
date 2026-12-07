@@ -110,15 +110,12 @@ body,
   background: var(--border);
 }
 
-.ecn-trigger {
+.about-trigger {
   appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   background: transparent;
   border: none;
-  padding: 4px 6px;
-  margin-right: -4px;
+  padding: 4px 8px;
+  margin-right: -6px;
   border-radius: 6px;
   color: var(--text-2);
   font-family: var(--font-sans);
@@ -128,117 +125,102 @@ body,
   transition: background 0.14s ease, color 0.14s ease;
 }
 
-.ecn-trigger:hover {
+.about-trigger:hover,
+.about-trigger.active {
   background: var(--surface-hover);
   color: var(--text);
 }
 
-.pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
-}
-
-.ecn-popover {
-  width: 288px;
-  padding: 12px 14px;
+.about-card {
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 14px;
   font-size: 12px;
 }
 
-.ecn-pop-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--border);
-}
-
-.ecn-sdk {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
+.about-lede {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--text);
 }
 
-.ecn-msg-count {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-3);
-  font-variant-numeric: tabular-nums;
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.ecn-section {
+.about-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.about-sdk {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.about-clients {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.ecn-section-label {
-  font-size: 10.5px;
-  color: var(--text-3);
-}
-
-.ecn-entity-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 5px;
-}
-
-.ecn-entity-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 8px;
-  border-radius: 7px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-}
-
-.ecn-entity-pill span:first-child {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.ecn-entity-pill span:last-child {
-  font-size: 9.5px;
-  color: var(--text-3);
-}
-
-.ecn-clients-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.ecn-client-chip {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  color: var(--text-2);
-}
-
-.ecn-row {
+.about-clients li {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  color: var(--text-2);
+  align-items: baseline;
+  gap: 12px;
 }
 
-.ecn-row span:last-child {
+.about-clients code {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text);
+}
+
+.about-clients span {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.about-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.about-links {
+  display: flex;
+  gap: 12px;
+}
+
+.about-links a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.14s ease;
+}
+
+.about-links a:hover {
+  border-bottom-color: var(--text-2);
 }
 
 /* Bottom-left stack: selected aircraft inspector + Satellite/Map toggle */

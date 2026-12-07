@@ -131,7 +131,7 @@ export default function App() {
   const [basemap, setBasemap] = useState<"sat" | "dark">("sat");
   const [state, setState] = useState<LiveECNState | null>(null);
   const [pacificTime, setPacificTime] = useState(() => formatPacificTime());
-  const [showEcnPopover, setShowEcnPopover] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
   const [activeTab, setActiveTab] = useState<"cameras" | "airspace">("cameras");
   const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
   const [hoveredCameraId, setHoveredCameraId] = useState<string | null>(null);
@@ -665,75 +665,77 @@ export default function App() {
   }
 
   const hlsLiveCount = (state?.cameras ?? []).filter((c) => c.hls_live).length;
-  const calibratedCount = (state?.cameras ?? []).filter((c) => c.calibrated).length;
+  const closureCount = (state?.alerts ?? []).filter(
+    (a) => a.integration === "caltrans-d7-incidents",
+  ).length;
 
   return (
     <div className="canvas-root">
       <div ref={mapDivRef} className="map-container" />
       <div className="map-vignette" />
 
-      {/* Top-left quiet identity + live clock + Picogrid ECN popover */}
+      {/* Top-left: place, clock, and the About card */}
       <div className="identity-cluster">
         <div className="identity-pill glass">
           <span className="identity-title">El Segundo</span>
           <span className="identity-time">{pacificTime} PT</span>
           <span className="hairline-v" />
           <button
-            className="ecn-trigger"
-            onClick={() => setShowEcnPopover((v) => !v)}
+            className={`about-trigger ${showAbout ? "active" : ""}`}
+            onClick={() => setShowAbout((v) => !v)}
+            aria-expanded={showAbout}
           >
-            <span className="pulse-dot" />
-            <span>Picogrid ECN</span>
+            About
           </button>
         </div>
 
-        {showEcnPopover && state && (
-          <div className="ecn-popover glass">
-            <div className="ecn-pop-head">
-              <span className="ecn-sdk">picogrid-ecn-client 0.2.0</span>
-              <span className="ecn-msg-count">
-                {state.ecn.messages_ingested.toLocaleString()} msgs
-              </span>
-            </div>
+        {showAbout && (
+          <div className="about-card glass">
+            <p className="about-lede">
+              A live map of El Segundo on Picogrid&rsquo;s ECN SDK. I built it to learn the SDK
+              on real data.
+            </p>
 
-            <div className="ecn-section">
-              <div className="ecn-section-label">Entities on bus</div>
-              <div className="ecn-entity-grid">
-                <div className="ecn-entity-pill">
-                  <span>{state.cameras.length}</span>
-                  <span>SENSOR</span>
-                </div>
-                <div className="ecn-entity-pill">
-                  <span>{state.aircraft.length}</span>
-                  <span>TRACK</span>
-                </div>
-                <div className="ecn-entity-pill">
-                  <span>{state.alerts.length}</span>
-                  <span>ALERT</span>
-                </div>
-                <div className="ecn-entity-pill">
-                  <span>{state.captures.length}</span>
-                  <span>DETECTION</span>
-                </div>
+            <div className="about-section">
+              <div className="about-label">
+                <span>Running on a local MockECN broker</span>
+                <span className="about-sdk">picogrid-ecn-client 0.2.0</span>
               </div>
-            </div>
-
-            <div className="ecn-row">
-              <span>Calibrated bearings</span>
-              <span>
-                {calibratedCount} / {state.cameras.length}
-              </span>
-            </div>
-
-            <div className="ecn-section">
-              <div className="ecn-section-label">Decoupled ECN clients</div>
-              <div className="ecn-clients-list">
-                {state.ecn.integrations.map((name) => (
-                  <span key={name} className="ecn-client-chip">
-                    {name}
+              <ul className="about-clients">
+                <li>
+                  <code>caltrans-d7-cctv</code>
+                  <span>{state ? `${state.cameras.length} cameras` : "cameras"}</span>
+                </li>
+                <li>
+                  <code>adsb-el-segundo</code>
+                  <span>{state ? `${state.aircraft.length} aircraft` : "aircraft"}</span>
+                </li>
+                <li>
+                  <code>caltrans-d7-incidents</code>
+                  <span>
+                    {state
+                      ? `${closureCount} road ${closureCount === 1 ? "closure" : "closures"}`
+                      : "road closures"}
                   </span>
-                ))}
-              </div>
+                </li>
+                <li>
+                  <code>ecn-agent</code>
+                  <span>pulls camera frames for &#8984;K</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="about-footer">
+              <span>Built by Soumil Rathi</span>
+              <span className="about-links">
+                <a href="https://github.com/SoumilRathi/ecn-el-segundo" target="_blank" rel="noreferrer">
+                  Code
+                </a>
+                <a href="https://soumilrathi.com" target="_blank" rel="noreferrer">
+                  Site
+                </a>
+                <a href="mailto:soumilrathi@gmail.com">Email</a>
+              </span>
             </div>
           </div>
         )}

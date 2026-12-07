@@ -9,12 +9,15 @@ Runs as its own decoupled `ECNClient` (`ecn-agent`) over Picogrid's ECN:
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import io
 import os
 import time
 from collections.abc import Callable
 from contextlib import suppress
 from typing import Any
+from uuid import UUID
 
 from google import genai
 from google.genai import types
@@ -30,7 +33,6 @@ from .contracts import (
     InspectCameraRequest,
     InspectCameraResult,
 )
-from .feeds.caltrans import CaltransECNFeed
 from .memory import LiveWorldMemory
 
 ConfigFactory = Callable[[str], ECNConfig]
@@ -149,13 +151,11 @@ class OperatorAgent:
         self,
         config_factory: ConfigFactory,
         memory: LiveWorldMemory,
-        caltrans: CaltransECNFeed,
         *,
         model: str = DEFAULT_MODEL,
     ) -> None:
         self._config_factory = config_factory
         self._memory = memory
-        self._caltrans = caltrans
         self.model = model
 
         self._client: ECNClient | None = None
@@ -183,7 +183,7 @@ class OperatorAgent:
         """Dispatch a real typed Picogrid ECN `inspect_camera` task and return result + JPEG."""
 
         assert self._client is not None
-        cam = self._caltrans.cameras.get(camera_id)
+        cam = self._memory.get_camera(camera_id)
         if cam is None:
             return {"camera_id": camera_id, "ok": False, "error": "Unknown camera_id"}, None
 
@@ -191,7 +191,7 @@ class OperatorAgent:
         try:
             res = await self._client.tasks.send(
                 target_integration=CCTV_INTEGRATION,
-                target_entity_id=cam.entity_id,
+                target_entity_id=UUID(cam["entity_id"]),
                 command=INSPECT_CAMERA_COMMAND,
                 request=req,
                 result_model=InspectCameraResult,
@@ -199,17 +199,21 @@ class OperatorAgent:
                 timeout=12.0,
             )
             assert isinstance(res.data, InspectCameraResult)
-            raw = self._caltrans.captures.get(res.data.capture_id)
+            # The frame arrives inside the ECN task result, not from the camera feed's memory.
+            try:
+                raw = base64.b64decode(res.data.image_jpeg_b64, validate=True) or None
+            except (binascii.Error, ValueError):
+                raw = None
             return (
                 {
                     "ok": bool(raw),
-                    "camera_id": cam.camera_id,
-                    "name": cam.name,
-                    "route": cam.route,
-                    "bearing_deg": cam.bearing_deg,
-                    "distance_km": cam.distance_km,
-                    "lat": cam.lat,
-                    "lon": cam.lon,
+                    "camera_id": cam["camera_id"],
+                    "name": cam["name"],
+                    "route": cam["route"],
+                    "bearing_deg": cam["bearing_deg"],
+                    "distance_km": cam["distance_km"],
+                    "lat": cam["lat"],
+                    "lon": cam["lon"],
                     "capture_id": res.data.capture_id,
                     "image_url": f"/api/captures/{res.data.capture_id}.jpg",
                     "captured_at": res.data.captured_at.isoformat(),

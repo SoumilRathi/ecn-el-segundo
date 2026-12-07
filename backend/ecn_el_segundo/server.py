@@ -119,11 +119,7 @@ class LiveECNRuntime:
         self._adsb = LiveAirspaceECNFeed(self._mock.client_config, poll_interval_s=4.0)
         await asyncio.gather(self._caltrans.start(), self._adsb.start())
 
-        self._agent = OperatorAgent(
-            self._mock.client_config,
-            self.memory,
-            self._caltrans,
-        )
+        self._agent = OperatorAgent(self._mock.client_config, self.memory)
         await self._agent.start()
 
         self._broadcast_task = asyncio.create_task(self._broadcast_loop())

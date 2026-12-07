@@ -21,6 +21,9 @@ MEMORY_INTEGRATION = "ecn-memory"
 AGENT_INTEGRATION = "ecn-agent"
 
 INSPECT_CAMERA_COMMAND = "inspect_camera"
+# Largest JPEG returned inside a task result. Base64 adds a third, which keeps the result
+# under the SDK's default 1 MiB `maximum_payload_size`.
+MAX_TASK_IMAGE_BYTES = 700_000
 
 
 def canonical_uuid(kind: str, key: str) -> UUID:
@@ -65,3 +68,7 @@ class InspectCameraResult(BaseModel):
     image_bytes: int = Field(ge=0)
     hls_live: bool
     message: str = Field(min_length=1, max_length=240)
+    image_jpeg_b64: str = Field(
+        default="",
+        description="The captured frame as base64 JPEG, empty if capture failed or was too large.",
+    )
