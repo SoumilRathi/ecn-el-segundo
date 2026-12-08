@@ -132,6 +132,7 @@ export default function App() {
   const [state, setState] = useState<LiveECNState | null>(null);
   const [pacificTime, setPacificTime] = useState(() => formatPacificTime());
   const [showAbout, setShowAbout] = useState(false);
+  const aboutClusterRef = useRef<HTMLDivElement | null>(null);
   const [activeTab, setActiveTab] = useState<"cameras" | "airspace">("cameras");
   const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
   const [hoveredCameraId, setHoveredCameraId] = useState<string | null>(null);
@@ -149,6 +150,23 @@ export default function App() {
       window.clearInterval(t2);
     };
   }, []);
+
+  // Close the About card on any click outside it, or on Escape
+  useEffect(() => {
+    if (!showAbout) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!aboutClusterRef.current?.contains(e.target as Node)) setShowAbout(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowAbout(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [showAbout]);
 
   // Connect to live Picogrid ECN backend
   useEffect(() => {
@@ -675,7 +693,7 @@ export default function App() {
       <div className="map-vignette" />
 
       {/* Top-left: place, clock, and the About card */}
-      <div className="identity-cluster">
+      <div className="identity-cluster" ref={aboutClusterRef}>
         <div className="identity-pill glass">
           <span className="identity-title">El Segundo</span>
           <span className="identity-time">{pacificTime} PT</span>
