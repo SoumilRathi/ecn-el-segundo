@@ -115,6 +115,7 @@ class LiveECNRuntime:
             self._mock.client_config,
             calibrator=self._calibrator,
             http_client=self._hls_client.client,
+            refresh_origin=self._hls_client.refresh_origin,
         )
         self._adsb = LiveAirspaceECNFeed(self._mock.client_config, poll_interval_s=4.0)
         await asyncio.gather(self._caltrans.start(), self._adsb.start())

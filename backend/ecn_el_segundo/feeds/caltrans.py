@@ -13,7 +13,7 @@ import base64
 import re
 import shutil
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from contextlib import suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -131,6 +131,7 @@ class CaltransECNFeed:
         *,
         calibrator: CameraCalibrator | None = None,
         http_client: httpx.AsyncClient | None = None,
+        refresh_origin: Callable[[], Awaitable[object]] | None = None,
         auto_calibrate: bool = False,
         core_radius_km: float = 12.0,
         expanded_radius_km: float = 28.0,
@@ -139,6 +140,7 @@ class CaltransECNFeed:
         self._config_factory = config_factory
         self._calibrator = calibrator
         self._shared_http = http_client
+        self._refresh_origin = refresh_origin
         self._auto_calibrate = auto_calibrate
         self.core_radius_km = core_radius_km
         self.expanded_radius_km = expanded_radius_km
@@ -818,6 +820,13 @@ class CaltransECNFeed:
             with suppress(Exception):
                 sem = asyncio.Semaphore(24)
                 await asyncio.gather(*(self._probe_hls(c, sem) for c in self.cameras.values()))
+                # Every probe goes through one pinned Caltrans edge IP. If none came back live,
+                # that IP has likely gone dark: re-pick a reachable one and probe again.
+                if self._refresh_origin is not None and self.cameras and not any(
+                    c.hls_live for c in self.cameras.values()
+                ):
+                    await self._refresh_origin()
+                    await asyncio.gather(*(self._probe_hls(c, sem) for c in self.cameras.values()))
                 for cam in self.cameras.values():
                     await self._publish_camera_entity(cam)
                 await self._poll_incidents_once()
