@@ -1,4 +1,6 @@
-# ecn-el-segundo
+# ECN El Segundo (built on Picogrid)
+
+[![Live map of El Segundo with freeway camera view cones, aircraft around LAX, and a live camera feed](docs/screenshot.jpg)](https://ecn-el-segundo.fly.dev)
 
 A live map of El Segundo and the LA basin that pulls public highway cameras, aircraft, and road closures through [Picogrid's ECN Python SDK](https://github.com/picogrid/ecn-sdk-python) (`picogrid-ecn-client` 0.2.0).
 
