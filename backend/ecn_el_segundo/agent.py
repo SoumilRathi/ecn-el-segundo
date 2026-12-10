@@ -132,7 +132,7 @@ _TOOL_DECLARATIONS = types.Tool(
 )
 
 _SYSTEM_PROMPT = (
-    "You are a live multi-sensor operator running on Picogrid's Edge Control Network (ECN) "
+    "You are a live multi-sensor operator connected through Picogrid's ECN SDK "
     "around El Segundo, LAX, and Los Angeles.\n"
     "Rules:\n"
     "- Never invent or guess visual observations. Always call `inspect_cameras` to actually look at live frames "
